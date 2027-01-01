@@ -1,69 +1,118 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import { supabase } from "@/lib/supabaseClient";
 
 export default function Home() {
+  const [form, setForm] = useState({
+    full_name: "",
+    email: "",
+    phone: "",
+    domain: "",
+    college: "",
+  });
+
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  function handleChange(e) {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setLoading(true);
+    setMessage("");
+
+    const { error } = await supabase
+      .from("applications")
+      .insert([form]);
+
+    if (error) {
+      setMessage("Submission failed: " + error.message);
+    } else {
+      setMessage("Application submitted successfully!");
+      setForm({
+        full_name: "",
+        email: "",
+        phone: "",
+        domain: "",
+        college: "",
+      });
+    }
+
+    setLoading(false);
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen bg-slate-950 px-5 py-12 text-white">
+      <div className="mx-auto max-w-2xl">
+        <h1 className="text-4xl font-bold text-lime-400">NEXLEVR</h1>
+        <p className="mt-2 text-slate-400">Internship Application Portal</p>
+
+        <div className="mt-10 rounded-2xl border border-slate-800 bg-slate-900 p-8">
+          <h2 className="text-2xl font-bold">Apply for Internship</h2>
+          <p className="mt-2 text-sm text-slate-400">
+            Fill in your details to submit your application.
           </p>
+
+          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+            {[
+              { name: "full_name", label: "Full Name", type: "text" },
+              { name: "email", label: "Email Address", type: "email" },
+              { name: "phone", label: "Phone Number", type: "tel" },
+              { name: "college", label: "College Name", type: "text" },
+            ].map((field) => (
+              <div key={field.name}>
+                <label className="mb-2 block text-sm text-slate-300">
+                  {field.label}
+                </label>
+                <input
+                  required
+                  type={field.type}
+                  name={field.name}
+                  value={form[field.name]}
+                  onChange={handleChange}
+                  className="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-3 outline-none focus:border-lime-400"
+                  placeholder={`Enter ${field.label.toLowerCase()}`}
+                />
+              </div>
+            ))}
+
+            <div>
+              <label className="mb-2 block text-sm text-slate-300">
+                Internship Domain
+              </label>
+              <select
+                required
+                name="domain"
+                value={form.domain}
+                onChange={handleChange}
+                className="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-3 outline-none focus:border-lime-400"
+              >
+                <option value="">Select a domain</option>
+                <option value="Web Development">Web Development</option>
+                <option value="AI / Machine Learning">AI / Machine Learning</option>
+                <option value="Data Science">Data Science</option>
+                <option value="UI / UX Design">UI / UX Design</option>
+                <option value="App Development">App Development</option>
+              </select>
+            </div>
+
+            <button
+              disabled={loading}
+              type="submit"
+              className="w-full rounded-lg bg-lime-400 py-3 font-bold text-slate-950 transition hover:bg-lime-300 disabled:opacity-50"
+            >
+              {loading ? "Submitting..." : "Submit Application"}
+            </button>
+
+            {message && (
+              <p className="text-center text-sm text-lime-400">{message}</p>
+            )}
+          </form>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
