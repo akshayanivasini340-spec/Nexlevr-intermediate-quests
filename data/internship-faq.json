@@ -1,0 +1,26 @@
+[
+  {
+    "question": "What is the Nexlevr internship?",
+    "answer": "The Nexlevr internship is a quest-based learning experience where interns complete practical development tasks and submit their work."
+  },
+  {
+    "question": "How do I submit my quests?",
+    "answer": "Complete the assigned task, upload your code to your GitHub repository or provide a live project link, and submit the link through the official Nexlevr dashboard."
+  },
+  {
+    "question": "Where should I upload my projects?",
+    "answer": "You can upload your projects to GitHub and share the repository link when submitting your work."
+  },
+  {
+    "question": "Do I need to share my work on social media?",
+    "answer": "Yes. The quest instructions ask you to share your completed work on a social platform, tag Nexlevr, and submit the post link."
+  },
+  {
+    "question": "What should I submit for the AI helper quest?",
+    "answer": "You need to submit a working AI helper, the FAQ document it answers from, and a GitHub repository link or live website link."
+  },
+  {
+    "question": "Where can I find my next quest?",
+    "answer": "Open your official Nexlevr internship dashboard to view your available quests and their instructions."
+  }
+]
