@@ -1,0 +1,23 @@
+[
+  {
+    "id": "NEX-2027-001",
+    "name": "Arun Kumar",
+    "course": "Web Development",
+    "status": "Verified",
+    "issuedDate": "2027-01-01"
+  },
+  {
+    "id": "NEX-2027-002",
+    "name": "Priya Sharma",
+    "course": "Artificial Intelligence",
+    "status": "Verified",
+    "issuedDate": "2027-01-01"
+  },
+  {
+    "id": "NEX-2027-003",
+    "name": "Rahul Kumar",
+    "course": "Data Science",
+    "status": "Verified",
+    "issuedDate": "2027-01-01"
+  }
+]
